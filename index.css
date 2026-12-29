@@ -5,7 +5,7 @@
     vertical-align: top;
 }
 
-#babyraccoonInfo {
+.shopItem {
     display: flex;
     flex-direction: column;
     width: 192px;
@@ -15,7 +15,14 @@
     border: 2px solid black;
     padding: 5px;
     text-align: center;
-    margin-left:5px;
+    margin:5px;
+    /*margin-top:59px;*/
+}
+.shopButton {
+    width:192px;
+    height:192px;
+    background-color:rgb(255, 255, 255);
+    border:0px solid black;
 }
 
 #raccoonButton {
@@ -23,12 +30,6 @@
     height:384px;
     background-color:rgb(255, 255, 255);
     border:2px solid black;
-}
-#babyraccoonBtn {
-    width:192px;
-    height:192px;
-    background-color:rgb(255, 255, 255);
-    border:0px solid black;
 }
 
 #babyraccoonBtn img{
@@ -38,6 +39,12 @@
     image-rendering: pixelated;
 }
 
+#adultraccoonBtn img {
+    width:50%;
+    height:50%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
 
 
 #counter {
