@@ -32,19 +32,15 @@
     border:2px solid black;
 }
 
-#babyraccoonBtn img{
-    width:50%;
-    height:50%;
-    object-fit: contain;
-    image-rendering: pixelated;
-}
-
+#babyraccoonBtn img,
+#clickUpgradeBtn img,
 #adultraccoonBtn img {
     width:50%;
     height:50%;
     object-fit: contain;
     image-rendering: pixelated;
 }
+
 
 
 #counter {
