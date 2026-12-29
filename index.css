@@ -1,0 +1,51 @@
+
+#gameContainer {
+    display: flex;
+    flex-direction: row;
+    vertical-align: top;
+}
+
+#babyraccoonInfo {
+    display: flex;
+    flex-direction: column;
+    width: 192px;
+    height: 212px;
+    font-size: 20px;
+    font-weight: bold;
+    border: 2px solid black;
+    padding: 5px;
+    text-align: center;
+    margin-left:5px;
+}
+
+#raccoonButton {
+    width:384px;
+    height:384px;
+    background-color:rgb(255, 255, 255);
+    border:2px solid black;
+}
+#babyraccoonBtn {
+    width:192px;
+    height:192px;
+    background-color:rgb(255, 255, 255);
+    border:0px solid black;
+}
+
+#babyraccoonBtn img{
+    width:50%;
+    height:50%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+
+
+#counter {
+    font-size:48px;
+    font-weight:bold;
+    width:380px;
+    height:50px;
+    border:2px solid black;
+    text-align:center;
+    margin-bottom:5px;
+}
