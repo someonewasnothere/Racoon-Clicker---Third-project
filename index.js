@@ -18,10 +18,57 @@ let adultraccoonPrice = 100;
 let clickUpgradeCount = 0;
 let clickUpgradePrice = 1000;
 
+const shopItems = {
+    babyraccoon: {
+        "button": babyraccoonButton,
+        "priceDisplay": babyraccoonPriceDisplay,
+        "amount": babyraccoonAmount,
+        "count": 0,
+        "price": 10,
+        "percent": 1.05
+    },
+    adultraccoon: {
+        "button": adultraccoonButton,
+        "priceDisplay": adultraccoonPriceDisplay,
+        "amount": adultraccoonAmount,
+        "count": 0,
+        "price": 100,
+        "percent": 1.05
+    }
+};
+
+counterDisplay.textContent = counter;
+babyraccoonAmount.textContent = `Amount: ${babyraccoonCount}`;
+adultraccoonAmount.textContent = `Amount: ${adultraccoonCount}`;
+clickUpgradeAmount.textContent = `Amount: ${clickUpgradeCount}`;
+babyraccoonPriceDisplay.textContent = `Price: ${babyraccoonPrice}`;
+adultraccoonPriceDisplay.textContent = `Price: ${adultraccoonPrice}`;
+clickUpgradePriceDisplay.textContent = `Price: ${clickUpgradePrice}`;
+
+function renderShopItem(item) {
+    item.amount.textContent = `Amount: ${item.count}`;
+    item.priceDisplay.textContent = `Price: ${item.price}`;
+}
+function makeShopButton(who){
+    renderShopItem(who);
+    who.button.addEventListener('click',() =>{
+        if (counter >= who.price) {
+            counter -= who.price;
+            who.count=who.count+1;
+            who.price = priceIncrease(who.price, who.percent);
+            counterDisplay.textContent = counter;
+            renderShopItem(who);
+        }
+    });
+}
+makeShopButton(shopItems.babyraccoon);
+/**babyraccoonCount is bringing down a value inside of count, not the variable */
+
 raccoonButton.addEventListener('click',() =>{
     counter += step;
     counterDisplay.textContent = counter;
 });
+/*
 babyraccoonButton.addEventListener('click',() =>{
     if (counter >=babyraccoonPrice){
         counter -= babyraccoonPrice
@@ -33,6 +80,7 @@ babyraccoonButton.addEventListener('click',() =>{
         babyraccoonPriceDisplay.textContent = `Price: ${babyraccoonPrice}`;
     }
 });
+*/
 adultraccoonButton.addEventListener('click',() =>{
     if (counter >=adultraccoonPrice){
         counter -= adultraccoonPrice;
@@ -52,7 +100,7 @@ clickUpgradeButton.addEventListener('click',() =>{
         step = Math.ceil(step*1.3);
         clickUpgradePrice = priceIncrease(clickUpgradePrice,1.4);
         clickUpgradePriceDisplay.textContent = `Price: ${clickUpgradePrice}`;
-        counterDisplay.textContent = `Amount: ${counter}`;
+        counterDisplay.textContent = counter;
     }
 });
         clickUpgradeAmount.textContent = `Amount: ${clickUpgradeCount}`;
