@@ -19,10 +19,9 @@ babyraccoonButton.addEventListener('click',() =>{
     }
 });
 
-babyraccoonInterval = setInterval(babyraccoonIncrement, 1000);
-
-
-function babyraccoonIncrement() {
-    counter = Math.round((counter + babyraccoonCount * 0.1)*10)/10;
+function incremental(who,howMuch) {
+    counter = Math.round((counter + who * howMuch)*10)/10;
     counterDisplay.textContent = counter;
 } 
+
+babyraccoonInterval = setInterval(() => incremental(babyraccoonCount, 0.1), 1000);
