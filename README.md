@@ -6,6 +6,7 @@ It is a clicker game but you click Melly the "Raccoon"
 
 Installation and use:
 It is HTML, JS, and CSS so you can run this directly in your browser. This is a generic clicker game. You click the Milly the raccoon (the bigest one) to accumulate points which you can use to buy helpers on the right. Each helper has their own price and make a certain amount of points per second. They also increase in price with each buy. The click upgrade (cursor image) increases how much your actual clicks are worth. Run on a computer or laptop in a browser.
+https://someonewasnothere.github.io/Racoon-Clicker---Third-project/
 
 Motivations:
 I wanted to lean setinterval and timing with js so I made this game. Plus I saw an ad on my TV when thinking of ideas of a raccoon so here we are with a game on raccoons. I wanted to also improve my optomization in through this project. Instead of brute forcing things and making like four functions for four actions that all do the same thing for different buttons, I spent way too long crying and trying to figure out how to make a function that takes inputs and works for all the buttons with one function.
