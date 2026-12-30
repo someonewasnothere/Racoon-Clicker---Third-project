@@ -13,16 +13,9 @@ const raccoonBankerButton = document.getElementById('raccoonBankerBtn');
 const raccoonBankerAmount = document.getElementById('raccoonBankerCount');
 const raccoonBankerPriceDisplay = document.getElementById('raccoonBankerPrice');
 const dialogue = document.getElementById('dialouge');
-let counter = 10000;
+let counter = 0;
 let step = 1;
-let babyraccoonCount = 0;
-let adultraccoonCount = 0;
-let babyraccoonPrice = 10;
-let adultraccoonPrice = 20;
-let clickUpgradeCount = 0;
-let clickUpgradePrice = 50;
-let raccoonBankerCount = 0;
-let raccoonBankerPrice = 50;
+let currentDialogue = "";
 
 const shopItems = {
     babyraccoon: {
@@ -42,9 +35,9 @@ const shopItems = {
         "percent": 1.05
     },
     raccoonBanker: {
-        "button": document.getElementById('raccoonBankerBtn'),
-        "priceDisplay": document.getElementById('raccoonBankerPrice'),
-        "amount": document.getElementById('raccoonBankerCount'),
+        "button": raccoonBankerButton,
+        "priceDisplay": raccoonBankerPriceDisplay,
+        "amount": raccoonBankerAmount,
         "count": 0,
         "price": 50,
         "percent": 1.05
@@ -55,7 +48,10 @@ const shopItems = {
         "amount": clickUpgradeAmount,
         "count": 0,
         "price": 50,
-        "percent": 1.4
+        "percent": 1.4,
+        "onBuy": () => {
+            step = Math.ceil(step*1.3);
+        }
     }
 };
 
@@ -70,19 +66,11 @@ const dialogueLines = [
     {min: 140, text: "Melly's secret that she is actually a kowala..."},
     {min: 160, text: "Melly's secret is finally revealed!"},
     {min: 180, text: "But the raccoons like Melly so much that they adopt Melly as one of their own"}
-    
 ];
 
 counterDisplay.textContent = counter;
-babyraccoonAmount.textContent = `Amount: ${babyraccoonCount}`;
-adultraccoonAmount.textContent = `Amount: ${adultraccoonCount}`;
-clickUpgradeAmount.textContent = `Amount: ${clickUpgradeCount}`;
-babyraccoonPriceDisplay.textContent = `Price: ${babyraccoonPrice}`;
-adultraccoonPriceDisplay.textContent = `Price: ${adultraccoonPrice}`;
-clickUpgradePriceDisplay.textContent = `Price: ${clickUpgradePrice}`;
-raccoonBankerAmount.textContent = `Amount: ${raccoonBankerCount}`;
-raccoonBankerPriceDisplay.textContent = `Price: ${raccoonBankerPrice}`;
 
+updateStoryline();
 /*used for makeShopButton*/
 function renderShopItem(item) {
     item.amount.textContent = `Amount: ${item.count}`;
@@ -94,8 +82,12 @@ function makeShopButton(who){
     who.button.addEventListener('click',() =>{
         if (counter >= who.price) {
             counter -= who.price;
+            updateStoryline();
             who.count=who.count+1;
             who.price = priceIncrease(who.price, who.percent);
+            if (who.onBuy) {
+                who.onBuy();
+            }
             counterDisplay.textContent = counter;
             renderShopItem(who);
         }
@@ -104,36 +96,41 @@ function makeShopButton(who){
 makeShopButton(shopItems.babyraccoon);
 makeShopButton(shopItems.adultraccoon);
 makeShopButton(shopItems.raccoonBanker);
+makeShopButton(shopItems.clickUpgrade);
 /**babyraccoonCount is bringing down a value inside of count, not the variable */
 
 raccoonButton.addEventListener('click',() =>{
     counter += step;
     counterDisplay.textContent = counter;
+    updateStoryline()
 });
 /*click upgrade button not rlly good to put as function*/
-clickUpgradeButton.addEventListener('click',() =>{
-    if (counter >=clickUpgradePrice){
-        counter -= clickUpgradePrice;
-        clickUpgradeCount++;
-        clickUpgradeAmount.textContent = `Amount: ${clickUpgradeCount}`;
-        step = Math.ceil(step*1.3);
-        clickUpgradePrice = priceIncrease(clickUpgradePrice,1.4);
-        clickUpgradePriceDisplay.textContent = `Price: ${clickUpgradePrice}`;
-        counterDisplay.textContent = counter;
-    }
-});
 
 function incremental(who,howMuch) {
     counter = Math.round((counter + who * howMuch)*10)/10;
     counterDisplay.textContent = counter;
+    updateStoryline()
 } 
 
 function priceIncrease(price,percent){
     return Math.round(price * percent);
 }
 
+function updateStoryline() {
+    let newDialogue = dialogueLines[0].text;
+    for (const entry of dialogueLines) {
+        if (counter >= entry.min) {
+            newDialogue = entry.text;
+        }
+    }
+    if (newDialogue !== currentDialogue) {
+        currentDialogue = newDialogue;
+        dialogue.textContent = currentDialogue;
+    }
+}
 
 
-babyraccoonInterval = setInterval(() => incremental(shopItems.babyraccoon.count, 0.1), 1000);
-adultraccoonInterval = setInterval(() => incremental(shopItems.adultraccoon.count, 1), 1000);
-raccoonBankerInterval = setInterval(() => incremental(shopItems.raccoonBanker.count, 25), 1000);
+
+const babyraccoonInterval = setInterval(() => incremental(shopItems.babyraccoon.count, 0.1), 1000);
+const adultraccoonInterval = setInterval(() => incremental(shopItems.adultraccoon.count, 1), 1000);
+const raccoonBankerInterval = setInterval(() => incremental(shopItems.raccoonBanker.count, 25), 1000);
