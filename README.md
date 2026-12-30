@@ -1,4 +1,6 @@
 # raccoon Clicker
+![alt text](image.png)
+![alt text](image-1.png)
 I present to you Raccoon Clicker.
 It is a clicker game but you click Melly the "Raccoon"
 
